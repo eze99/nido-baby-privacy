@@ -15,11 +15,11 @@
     </nav>
     <article>
       <h1>Privacy Policy</h1>
-      <p class="meta"><strong>Effective December 30, 2026</strong> · Developer contact: <a href="mailto:eze.os93@gmail.com">eze.os93@gmail.com</a></p>
+      <p class="meta"><strong>Effective December 31, 2026</strong> · Developer contact: <a href="mailto:eze.os93@gmail.com">eze.os93@gmail.com</a></p>
 
       <p>This Privacy Policy explains how Nido Baby ("Nido" or the "App") handles information.</p>
       <h2>Local-first storage</h2>
-      <p>Nido stores baby profiles, photos, care logs, notes, food history, reminders, and preferences in the App’s private storage on your device. Care logs are held in a SQLCipher-encrypted Room database. Its randomly generated passphrase is encrypted by a key held in Android Keystore. When cloud sync is on, Nido keeps Firebase’s sync cache in memory only, so the encrypted database stays the only copy of your care data stored on the device.</p>
+      <p>Nido stores baby profiles, photos, care entries, notes, food history, reminders, and preferences in the App’s private storage on your device. Care entries are held in a SQLCipher-encrypted Room database. Its randomly generated passphrase is encrypted by a key held in Android Keystore. When cloud sync is on, Nido keeps Firebase’s sync cache in memory only, so the encrypted database stays the only copy of your care data stored on the device.</p>
       <p>Nido excludes its database, encryption-key material, and preferences from Android cloud backup and device-transfer backup. You can create a JSON backup or CSV export yourself. Exported files are ordinary files outside the encrypted database, so you should store them somewhere you trust.</p>
       <h2>Optional Google sign-in and Firebase sync</h2>
       <p>Cloud sync is optional. Nido does not upload your care data unless you choose <strong>Sign in with Google</strong> in Settings.</p>
@@ -27,19 +27,24 @@
       <ul>
         <li>Your Google account identifier, email address, and the name and profile-picture link Google provides for your account, for authentication</li>
         <li>Baby profiles: names, birth dates, diaper or potty tracking mode, display order, and profile photos (a compressed cropped photo and the compressed original you chose)</li>
-        <li>Caregiver-entered care and health logs, including feeding, diaper, sleep, pumping, growth, temperature, medication, activity, timestamps, quantities, and notes</li>
+        <li>Caregiver-entered care and health entries, including feeding, diaper, sleep, pumping, growth, temperature, medication, activity, timestamps, quantities, and notes</li>
         <li>Technical sync identifiers and timestamps needed to reconcile devices</li>
         <li>A push token for each device you sign in on (from Firebase Cloud Messaging), and whether that device shows notifications for your other devices’ entries, so an entry saved on one device can wake your other devices to sync and, if you allow it, show a notification</li>
       </ul>
-      <p>When an entry reaches your cloud account, a Nido server function run on Google Firebase looks up your other signed-in devices and sends each a push message. The message carries only record identifiers, never entry contents; each device then downloads the entry itself over its own signed-in connection. The function does not store or log entry contents.</p>
+      <p>When an entry reaches your cloud account, a Nido server function run on Google Firebase looks up your other signed-in devices and sends each a push message. The message carries only record identifiers, never entry contents; each device then downloads the entry itself over its own signed-in connection. The function does not store or record entry contents.</p>
       <p>To keep other software from using Nido’s cloud, the App uses Firebase App Check with Google Play Integrity: when it talks to Firebase, Google Play confirms it is the genuine Nido app installed from Google Play. Nido receives only a short-lived pass/fail token, not information about your device.</p>
-      <p>Firebase encrypts these transfers in transit. Firestore security rules restrict each account namespace to its authenticated Firebase user. This is account-scoped cloud storage, not end-to-end encryption; Google acts as a service provider for authentication and storage and may store this data on servers outside your country.</p>
+      <p>Firebase encrypts these transfers in transit. Firestore security rules restrict each account namespace to its authenticated Firebase user and, for a baby you share, the people you invited. This is account-scoped cloud storage, not end-to-end encryption; Google acts as a service provider for authentication and storage and may store this data on servers outside your country.</p>
+      <h2>Sharing a baby with someone you invite</h2>
+      <p>Sharing is off until you make an invite code and someone uses it. Each code works once, for up to 24 hours. A person who joins with it signs in with their own Google account and can then see that baby’s profile, photos and full history, and add, change or delete entries. They cannot change the profile or see your other babies. The record stays in your cloud account.</p>
+      <p>To show who has access, Nido stores the name and email address of each person who joins. You and the other people that baby is shared with can see them. Nido also records which account added each entry. When someone adds an entry, the other people’s devices are told in the same way as your own.</p>
+      <p>You can remove someone at any time in <strong>Settings → Baby &amp; tracking → Manage babies → Share</strong>, and they can leave. Their access and your unused codes for that baby end, and Nido removes the baby from their phone when it next connects. Entries they added stay in your history. Nido cannot take back anything they copied, or exported, while they had access. Deleting your cloud account ends the sharing.</p>
+      <h2>Signing out</h2>
       <p>Signing out stops new cloud sync and asks Firebase to remove that device’s push token from your account. Removal needs a connection: if the phone is offline at that moment, the token stays until Firebase reports it invalid or you delete the cloud account. Data already synced stays in your cloud account until you delete the account, and local encrypted data remains on the device.</p>
       <h2>Diagnostics, advertising, and tracking</h2>
-      <p>Nido does not use advertising, an advertising ID, analytics, or behavioral tracking, and it does not sell personal data. Crash reporting is off by default. If you explicitly enable <strong>Share crash reports</strong> in Settings, Nido sends technical crash and cloud-sync failure diagnostics to Firebase Crashlytics. Crashlytics may collect stack traces, relevant app and device details, and a random app-installation identifier. Nido attaches only a fixed diagnostic-area label; it does not attach your Firebase account ID, baby names, log contents, notes, photos, or email address as report fields. You can disable crash reporting again at any time.</p>
+      <p>Nido does not use advertising, an advertising ID, analytics, or behavioral tracking, and it does not sell personal data. Crash reporting is off by default. If you explicitly enable <strong>Share crash reports</strong> in Settings, Nido sends technical crash and cloud-sync failure diagnostics to Firebase Crashlytics. Crashlytics may collect stack traces, relevant app and device details, and a random app-installation identifier. Nido attaches only a fixed diagnostic-area label; it does not attach your Firebase account ID, baby names, entry contents, notes, photos, or email address as report fields. You can disable crash reporting again at any time.</p>
       <h2>Permissions</h2>
       <ul>
-        <li><strong>Notifications:</strong> shows the live sleep timer, optional care reminders, and, when you sync more than one device, entries logged or changed on your other devices (you can turn those off in Settings).</li>
+        <li><strong>Notifications:</strong> shows the live sleep timer, optional care reminders, and, when you sync more than one device, entries added or changed on your other devices (you can turn those off in Settings).</li>
         <li><strong>Promoted notifications:</strong> lets Android show the running sleep timer as a live update on the lock screen and status bar.</li>
         <li><strong>Internet and network state:</strong> used only for Google sign-in, cloud sync, and crash reports you have turned on.</li>
         <li><strong>Biometrics:</strong> used for the optional app lock. Android checks your fingerprint, face, or PIN; Nido only learns whether the check succeeded and never receives biometric data.</li>
@@ -67,7 +72,7 @@
         <li><strong>Crash reports and app lock:</strong> turn either on or off in Settings.</li>
       </ul>
       <h2>Security</h2>
-      <p>Nido encrypts care data on the device and in transit, and restricts cloud data to your account. No method of storage or transmission is completely secure, so Nido cannot guarantee absolute security.</p>
+      <p>Nido encrypts care data on the device and in transit, and restricts cloud data to your account and the people you share a baby with. No method of storage or transmission is completely secure, so Nido cannot guarantee absolute security.</p>
       <h2>Children’s privacy</h2>
       <p>Nido is intended for adult caregivers. It is not directed to children. Information about a child is entered and controlled by the caregiver using the App.</p>
       <h2>Changes</h2>
